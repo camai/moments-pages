@@ -1,0 +1,70 @@
+:root {
+  color-scheme: light dark;
+  --paper: #fcfaf4;
+  --ink: #223833;
+  --muted: #49605a;
+  --accent: #006356;
+  --on-accent: white;
+  --soft: #e0f0e8;
+  --line: #c8d6cc;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --paper: #151d1a;
+    --ink: #edf4ee;
+    --muted: #bdcec4;
+    --accent: #91e0cc;
+    --on-accent: #07392e;
+    --soft: #223e36;
+    --line: #425a50;
+  }
+}
+* { box-sizing: border-box; }
+body {
+  margin: auto;
+  max-width: 45rem;
+  padding: clamp(1.25rem, 5vw, 3rem) clamp(1.1rem, 5vw, 2rem);
+  background: var(--paper);
+  color: var(--ink);
+  font: 1.04rem/1.75 "Apple SD Gothic Neo", "Noto Sans KR", "Malgun Gothic", system-ui, sans-serif;
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+  letter-spacing: -.015em;
+}
+header, footer, nav { display: flex; gap: .7rem; align-items: center; flex-wrap: wrap; }
+header { margin-bottom: 2rem; line-height: 1.5; }
+header b { font-size: 1.16rem; }
+header img { flex: none; }
+small, footer, .note { display: block; color: var(--muted); font-size: .92rem; }
+h1, h2, h3, p { margin: 0; }
+h1, h2, h3 { line-height: 1.38; letter-spacing: -.04em; }
+h1 { font-size: clamp(1.95rem, 6vw, 2.75rem); }
+h2 { font-size: 1.35rem; }
+h3 { font-size: 1.1rem; margin-top: 1.2rem; }
+p { margin-top: .7rem; }
+.lead { font-size: 1.09rem; }
+a { display: inline-block; max-width: 100%; color: var(--accent); text-underline-offset: .22em; font-weight: 650; }
+a:focus-visible { outline: 3px solid var(--accent); outline-offset: 4px; }
+nav, .contact, .note { margin: 1.25rem 0; }
+nav a, .primary {
+  text-align: center;
+  padding: .6rem 1rem;
+  min-height: 3rem;
+  text-decoration: none;
+  background: var(--soft);
+  border-radius: 2rem;
+}
+nav a:hover, .primary:hover { text-decoration: underline; }
+.primary { background: var(--accent); color: var(--on-accent); }
+section { border-top: 1px solid var(--line); padding: 1.4rem 0; scroll-margin-top: 1rem; }
+section > a { margin-top: .9rem; }
+.contact { background: var(--soft); border-radius: 1.5rem; padding: clamp(1.1rem, 4vw, 1.65rem); border: none; }
+.address { word-break: break-all; }
+.contact + section { border-top: 0; padding-top: .45rem; }
+footer { display: flex; border-top: 1px solid var(--line); justify-content: space-between; padding-top: .65rem; }
+footer a { padding: .65rem 0; }
+@media (max-width: 27rem) {
+  nav { gap: .5rem; }
+  nav a, .primary { flex-grow: 1; }
+  .primary { width: 100%; }
+}
